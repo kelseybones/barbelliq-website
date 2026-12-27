@@ -3,13 +3,13 @@
 Marketing site for BarbellIQ (the app is in `kelseybones/barbelliq`). Plain HTML, CSS and JavaScript with no build step, like `kelseybones/plateiq-website`. GitHub Pages serves the `main` branch as it is, so merging puts a change live. This repo is public.
 
 - The owner is non-technical: explain things in plain, everyday language and do the technical parts for them.
-- To look at it: `python3 -m http.server` in the folder above this one, then open `/barbelliq-website/`.
+- To look at it: `python3 -m http.server` in this folder, then open the address it prints.
+- The address is `barbelliq.asteriskcollective.co.uk`. The domain is in Squarespace, with a CNAME record to `kelseybones.github.io`. The `CNAME` file here tells GitHub Pages about it, so don't delete it.
 
 ## Still placeholder
 
 - **Launch sign-up** (`#launch`) checks the address but sends and saves nothing, and says so. Connecting it needs a privacy policy page first.
 - **`noindex`** in `index.html` keeps the site out of Google until it's ready.
-- **Address**: `kelseybones.github.io/barbelliq-website`. With a real domain, change the canonical and `og:` links, `404.html` and the README, and add `CNAME`.
 - Privacy policy, terms and support pages are needed before the App Store.
 
 ## Look

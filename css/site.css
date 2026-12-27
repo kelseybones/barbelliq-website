@@ -99,7 +99,8 @@ input.box{border:1px solid var(--edge)}
 /* Two columns */
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 96px;align-items:center;padding-top:112px;padding-bottom:112px}
 .split-text{display:flex;flex-direction:column;gap:24px}
-.phone{justify-self:center;width:100%;max-width:340px;padding:8px;border:1px solid var(--raised-more);border-radius:52px;background:#000}
+/* Words first in the page, so they come first on small screens. Beside them on the left on wide ones */
+.phone{order:-1;justify-self:center;width:100%;max-width:340px;padding:8px;border:1px solid var(--raised-more);border-radius:52px;background:#000}
 .phone img{width:100%;height:auto;border-radius:44px}
 .points{display:flex;flex-direction:column;margin-top:16px}
 .points div{padding:24px 0;border-top:1px solid var(--raised)}
@@ -113,8 +114,9 @@ input.box{border:1px solid var(--edge)}
 .rest-card{max-width:520px;padding:32px;border-radius:32px}
 .rest-card h2{margin-bottom:16px;font-size:clamp(min(2rem,10vw),3.4vw,2.75rem)}
 .clock{margin:24px 0;font:700 clamp(min(5rem,24vw),13vw,8.5rem)/1 var(--mono);letter-spacing:-.08em}
-.rest-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr));gap:8px}
-.rest-buttons #start{grid-column:1/-1}
+.rest-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.rest-buttons .button{flex:1 1 8rem}
+.rest-buttons #start{flex-basis:100%}
 
 /* Progress */
 .progress,.plans{padding-top:128px}
@@ -175,6 +177,7 @@ details a{color:var(--text)}
 }
 @media (max-width:799px){
   .hero-text,.split,.section-head,.questions{grid-template-columns:minmax(0,1fr)}
+  .phone{order:0}
   .hero-text{padding-top:24px}
   .split{padding-top:72px;padding-bottom:72px}
   .progress,.plans{padding-top:80px}
