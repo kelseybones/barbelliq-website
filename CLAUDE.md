@@ -8,9 +8,13 @@ Marketing site for BarbellIQ (the app is in `kelseybones/barbelliq`). Plain HTML
 
 ## Still placeholder
 
-- **Launch sign-up** (`#launch`) checks the address but sends and saves nothing, and says so. Connecting it needs a privacy policy page first.
+- **Launch sign-up** (`#launch`) checks the address but sends and saves nothing, and says so. When it's connected, rewrite section 10 of the privacy policy in the same change: what's kept, why, for how long, and who handles it.
 - **`noindex`** in `index.html` keeps the site out of Google until it's ready.
-- Privacy policy, terms and support pages are needed before the App Store.
+- **Pro** isn't on sale. Before it is, add its terms to `terms/` (price, renewal, cancelling, refunds) and check them against the UK subscription rules that start on 1 January 2027.
+
+## Privacy policy, terms and support
+
+`privacy/`, `terms/` and `support/` must match what the app really does, so check the app's code before changing a claim. Update them, and the date at the top, whenever the app or site collects something new or uses another company. Facts they rely on: the app has no analytics or error reporting, the database is in London, Resend keeps emails for 30 days in the US, and heart rate is never saved. The app and Google's sign-in page link to these addresses, so don't move them.
 
 ## Look
 
