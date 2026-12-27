@@ -10,7 +10,7 @@ Marketing site for BarbellIQ (the app is in `kelseybones/barbelliq`). Plain HTML
 
 - **Launch sign-up** (`#launch`) checks the address but sends and saves nothing, and says so. When it's connected, rewrite section 10 of the privacy policy in the same change: what's kept, why, for how long, and who handles it.
 - **`noindex`** in `index.html` keeps the site out of Google until it's ready.
-- **Pro** isn't on sale. Before it is, add its terms to `terms/` (price, renewal, cancelling, refunds) and check them against the UK subscription rules that start on 1 January 2027.
+- **Pro**: section 5 of `terms/` describes it and must match `ProPlan.terms` and `Shop.swift` in the app. The reminders, 30 days' notice of price rises, 14 days to cancel and refunds are what Apple's UK terms promise (updated 9 December 2026), so check them again if those change. The page gives no prices, because the app shows Apple's.
 
 ## Privacy policy, terms and support
 
