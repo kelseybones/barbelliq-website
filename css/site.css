@@ -163,6 +163,28 @@ details a{color:var(--text)}
 /* Footer */
 #footer-dots{width:100%;height:320px}
 .footer-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-top:32px;padding-bottom:40px}
+.footer-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.footer-links a{display:flex;align-items:center;min-height:44px}
+
+/* Text pages: privacy, terms, support */
+.page{padding-top:40px;padding-bottom:72px;overflow-wrap:break-word}
+.page>*{max-width:42em}
+.page h1{max-width:none;margin-bottom:16px;font-size:clamp(min(2.5rem,12vw),6vw,4rem);line-height:1.04}
+.page h2{margin:56px 0 12px;font-size:1.5rem;line-height:1.25;letter-spacing:-.02em}
+.page p+p,.page ul+p,.page dl+p{margin-top:16px}
+.page ul{display:grid;gap:8px;margin-top:12px;padding-left:20px;list-style:disc}
+.page li::marker{color:var(--quiet)}
+.page strong{font-weight:600}
+.page .points div{padding:16px 0}
+.page .points dt{font-size:1.0625rem}
+.page .points dd{max-width:none;color:var(--text)}
+.page .summary{margin-top:32px;padding:24px}
+.page .summary h2{margin-top:0}
+.page a.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.page a.button:hover{color:var(--dark)}
+.page details+details{border-top:1px solid var(--raised)}
+.page details:last-child{border-bottom:1px solid var(--raised)}
+.page div+p{margin-top:32px}
 
 /* Things that rise in as you reach them. Only when JavaScript is on and motion is welcome */
 .js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
