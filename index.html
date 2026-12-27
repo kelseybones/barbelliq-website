@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BarbellIQ, strength training tracker for iPhone</title>
+<meta name="description" content="BarbellIQ is a strength training tracker for iPhone and Apple Watch. Log your sets and it works out what to lift next time. Coming to the App Store.">
+<meta name="robots" content="noindex"><!-- Take this line out when the site is ready for Google -->
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://kelseybones.github.io/barbelliq-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BarbellIQ">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="BarbellIQ, strength training tracker for iPhone">
+<meta property="og:description" content="Log your sets and BarbellIQ works out what to lift next time. Coming to the App Store.">
+<meta property="og:url" content="https://kelseybones.github.io/barbelliq-website/">
+<meta property="og:image" content="https://kelseybones.github.io/barbelliq-website/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Know what to lift next. A loaded barbell drawn in orange, pink and purple dots">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/manrope-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+
+<header class="wrap site-header">
+<a class="logo" href="./" aria-label="BarbellIQ home">Barbell<span>IQ</span></a>
+<button id="menu" class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" class="nav" aria-label="Page">
+<a href="#logging">Logging</a>
+<a href="#progress">Progress</a>
+<a href="#plans">Plans</a>
+<a href="#watch">Apple Watch</a>
+<a href="#questions">Questions</a>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero">
+<div class="wrap hero-text">
+<h1>Know what to lift next</h1>
+<div class="hero-side">
+<p class="lede">BarbellIQ is a strength training tracker for iPhone and Apple Watch. Tick off your sets, and when you hit every rep it tells you how much to add.</p>
+<!-- PLACEHOLDER: this form isn't connected to a mailing list yet. See js/site.js -->
+<form id="launch" class="launch" novalidate>
+<label for="launch-email">Get an email when it launches</label>
+<div class="launch-row">
+<input id="launch-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" aria-describedby="launch-error launch-note" required>
+<button class="button" type="submit">Tell me</button>
+</div>
+<p id="launch-error" class="launch-error" role="alert"></p>
+<p id="launch-note" class="small">Sign-ups open soon. For now, nothing you type here is sent or saved.</p>
+</form>
+</div>
+</div>
+
+<div class="stage">
+<canvas id="bar" aria-hidden="true"></canvas>
+<div class="card try">
+<div class="card-head"><h2>Bench press</h2><p class="small">4 sets of 8, 80 kg</p></div>
+<table class="sets">
+<thead><tr><th scope="col">Set</th><th scope="col">kg</th><th scope="col">Reps</th><th scope="col"><span class="sr-only">Done</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><span class="box">80</span></td><td><input class="box" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="8" aria-label="Reps, set 1"></td><td><button class="tick" type="button" aria-pressed="true" aria-label="Set 1 done"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></button></td></tr>
+<tr><th scope="row">2</th><td><span class="box">80</span></td><td><input class="box" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="8" aria-label="Reps, set 2"></td><td><button class="tick" type="button" aria-pressed="true" aria-label="Set 2 done"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></button></td></tr>
+<tr><th scope="row">3</th><td><span class="box">80</span></td><td><input class="box" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="8" aria-label="Reps, set 3"></td><td><button class="tick" type="button" aria-pressed="false" aria-label="Set 3 done"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></button></td></tr>
+<tr><th scope="row">4</th><td><span class="box">80</span></td><td><input class="box" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="8" aria-label="Reps, set 4"></td><td><button class="tick" type="button" aria-pressed="false" aria-label="Set 4 done"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></button></td></tr>
+</tbody>
+</table>
+<div class="next">
+<p>Next time<span id="next-why" class="small">Tick the last two sets</span></p>
+<p class="figure"><span id="next-kg">80</span><span class="unit">kg</span></p>
+</div>
+<p id="next-status" class="sr-only" role="status"></p>
+</div>
+</div>
+</section>
+
+<section id="logging" class="wrap split logging">
+<div class="phone" data-reveal><img src="images/live.webp" width="644" height="1400" loading="lazy" alt="A push workout in the app. Bench press shows 80 kg for 8 reps last time and suggests 82.5 kg today, with two of four sets ticked and a rest timer running"></div>
+<div class="split-text">
+<h2>Last time sits next to this time</h2>
+<dl class="points">
+<div><dt>Every weight comes with a reason</dt><dd>Reach the top of your rep range on every set and the weight goes up. One line under the exercise says why. If you disagree, type over it.</dd></div>
+<div><dt>Someone’s on your machine?</dt><dd>Swap to the cable or dumbbell version in the middle of a workout. Each version remembers its own weights.</dd></div>
+<div><dt>Your left arm gets its own line</dt><dd>Log each side separately, or per dumbbell, and the totals still add up.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="rest" aria-labelledby="rest-title">
+<canvas id="rest-dots" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="card rest-card">
+<h2 id="rest-title">The screen empties as you rest</h2>
+<p class="muted">You can read it from the other side of the rack. When the dots run out, it’s time for your next set.</p>
+<p class="clock" id="clock" role="timer">1:24</p>
+<div class="rest-buttons">
+<button class="button soft" type="button" id="less">−15 sec</button>
+<button class="button soft" type="button" id="more">+15 sec</button>
+<button class="button" type="button" id="start">Start the rest</button>
+</div>
+<p id="rest-status" class="sr-only" role="status"></p>
+</div>
+</div>
+</section>
+
+<section id="progress" class="wrap progress">
+<div class="section-head">
+<h2>See the weeks stack up</h2>
+<p class="lede">Your total each week, the muscles you trained and every personal best, all worked out from the sets you ticked.</p>
+</div>
+<div class="charts">
+<div class="card">
+<div class="chart-head">
+<div><h3 class="small">Lifted this week</h3><p class="figure big">24,180<span class="unit">kg</span></p></div>
+<p class="up">Up 1,240 kg<span class="small">on last week</span></p>
+</div>
+<canvas id="weeks" role="img" aria-label="Bar chart of the last 12 weeks, rising from 15,200 kg to 24,180 kg this week"></canvas>
+<p class="axis small" aria-hidden="true"><span>12 weeks ago</span><span>This week</span></p>
+</div>
+<div class="card body-card">
+<h3>What a workout trains</h3>
+<div class="chips" role="group" aria-label="Workout">
+<button type="button" class="chip" data-lit="c s t" aria-pressed="true">Push</button>
+<button type="button" class="chip" data-lit="l u b" aria-pressed="false">Pull</button>
+<button type="button" class="chip" data-lit="q m g k" aria-pressed="false">Legs</button>
+</div>
+<div class="bodies"><canvas id="front" aria-hidden="true"></canvas><canvas id="back" aria-hidden="true"></canvas></div>
+<p id="muscles" class="muted" role="status">Chest, shoulders and triceps</p>
+</div>
+</div>
+</section>
+
+<section id="plans" class="wrap plans">
+<div class="section-head">
+<h2>Start from a plan or build your own</h2>
+<p class="lede">Four plans are ready to go on day one. Change anything you like, or put your own workout together from over 400 exercises.</p>
+</div>
+<ul class="plan-list">
+<li><h3>Full body basics</h3><p>Full body A, Full body B</p><p class="muted">3 days a week</p></li>
+<li><h3>Push, pull, legs</h3><p>Push, Pull, Legs</p><p class="muted">3 to 6 days a week</p></li>
+<li><h3>Upper and lower</h3><p>Upper A, Lower A, Upper B, Lower B</p><p class="muted">4 days a week</p></li>
+<li><h3>Dumbbells only</h3><p>Dumbbells A, Dumbbells B</p><p class="muted">3 days a week</p></li>
+</ul>
+</section>
+
+<section id="watch" class="wrap split watch-section">
+<div class="split-text">
+<h2>Leave your phone in the locker</h2>
+<p class="lede">Log sets from your wrist and turn the crown to change the weight. Your phone catches up when you’re back.</p>
+<p class="muted">A ticked set is saved there and then. Only you can delete it.</p>
+</div>
+<div class="watch" role="img" aria-label="Apple Watch showing a rest timer at 1:12, with a Skip button">
+<div class="watch-screen">
+<canvas id="watch-dots" aria-hidden="true"></canvas>
+<p aria-hidden="true">Rest<span>1:12</span></p>
+<b aria-hidden="true">Skip</b>
+</div>
+</div>
+</section>
+
+<section id="questions" class="wrap questions">
+<h2>Questions</h2>
+<div>
+<details><summary>When can I get it?</summary><p>We’re building it now and there’s no date yet. It’s coming to the App Store for iPhone, with an Apple Watch app. <a href="#launch">Get an email when it launches</a></p></details>
+<details><summary>How much does it cost?</summary><p>Logging workouts is free, with no limit. You can save up to six of your own workouts for free too. Pro will add unlimited saved workouts and charts that go all the way back. You’ll be able to pay monthly, yearly or once.</p></details>
+<details><summary>Do I need an account?</summary><p>No. You can open the app and start logging. An account is there if you want a backup.</p></details>
+<details><summary>Does it need signal?</summary><p>No. Every set is saved on your phone first, so it works in a basement gym.</p></details>
+<details><summary>Is there a social feed?</summary><p>No. There’s nobody to follow and nothing to post.</p></details>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<canvas id="footer-dots" aria-hidden="true"></canvas>
+<div class="wrap footer-end">
+<p class="logo">Barbell<span>IQ</span></p>
+<p>Coming to the App Store. <a href="#launch">Get an email when it launches</a></p>
+<p class="muted">© 2026 Asterisk Collective, who also make <a href="https://plateiq.asteriskcollective.co.uk/">PlateIQ</a></p>
+</div>
+</footer>
+</body>
+</html>
