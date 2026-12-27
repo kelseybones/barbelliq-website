@@ -79,7 +79,7 @@
 
   const drawBar = () => {
     const s = surface(bar), wide = innerWidth >= 1000;
-    const step = wide ? Math.max(9, Math.min(12, s.width / 120)) : Math.max(4.5, Math.min(9, s.width / 80));
+    const step = wide ? Math.max(9, Math.min(s.height / 44, s.width / 112)) : Math.max(4.5, Math.min(9, s.width / 80));
     const inner = wide ? Math.ceil(232 / step) : Math.floor(s.width / step / 2) - SLEEVE - 2;
     const half = Math.floor((s.height * (wide ? 0.41 : 0.45)) / step), midX = s.width / 2, midY = wide ? s.height / 2 - 16 : s.height / 2;
     const taken = new Set();
@@ -266,7 +266,10 @@
     const address = email.value.trim(), fine = /^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(address);
     byId("launch-error").textContent = fine ? "" : address ? "Check your email address. It should look like you@example.com" : "Enter your email address";
     email.setAttribute("aria-invalid", !fine);
+    event.target.classList.remove("launch-done");
+    byId("launch-done").textContent = "";
     if (!fine) return email.focus();
-    byId("launch-error").textContent = "Sign-ups aren’t open yet, so we haven’t kept your address. Please come back soon.";
+    event.target.classList.add("launch-done");
+    byId("launch-done").textContent = "Sign-ups aren’t open yet, so we haven’t kept your address. Please come back soon.";
   });
 })();
