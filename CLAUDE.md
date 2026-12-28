@@ -13,7 +13,7 @@ Marketing site for BarbellIQ (the app is in `kelseybones/barbelliq`). Plain HTML
 
 ## Launch list
 
-The form in the hero (`#launch`) sends the address to `join_launch_list` in BarbellIQ's own Supabase project (`itlvoyjsnalutvqrsybj`, London). The key in `js/site.js` is the public one: it can add an address and can't read the list. Never put a secret key here. The table and function are made by `supabase/migrations/` in the app's repo. We promise one email at the UK launch, then deletion within 30 days (privacy policy, section 10), so delete the list and take the form down after sending it.
+The form in the hero (`#launch`) sends the address to the `join-launch-list` function in BarbellIQ's own Supabase project (`itlvoyjsnalutvqrsybj`, London). It saves the address and sends one confirmation through Resend, once ever for each address and at most 50 a day. The code, the words of the email and the table are in `supabase/` in the app's repo. The Resend key is a secret in Supabase: never put one here. We promise one more email at the UK launch, then deletion within 30 days (privacy policy, section 10), so delete the list and take the form down after sending it.
 
 ## Privacy policy, terms and support
 
