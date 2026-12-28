@@ -259,9 +259,8 @@
   });
 
   // ---- Launch list ----
-  // This key is meant to be public. All it can do here is add an address: the list can't be read with it.
-  const LIST_URL = "https://itlvoyjsnalutvqrsybj.supabase.co/rest/v1/rpc/join_launch_list";
-  const LIST_KEY = "sb_publishable_wnveVn0ipc-_zKHO2_bs_A_n9xpjd5o";
+  // Saves the address and sends the confirmation email. The code is in supabase/functions/ in the app's repo.
+  const LIST_URL = "https://itlvoyjsnalutvqrsybj.supabase.co/functions/v1/join-launch-list";
   const launch = byId("launch"), email = byId("launch-email"), send = launch.querySelector("button");
   let sending = false;
 
@@ -285,14 +284,14 @@
     try {
       const reply = await fetch(LIST_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", apikey: LIST_KEY },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: address }),
         signal: AbortSignal.timeout(15000),
       });
       if (!reply.ok) throw new Error(reply.status);
       launch.hidden = true;
       const done = byId("launch-done");
-      done.textContent = `You’re on the list. We’ll email ${address} when BarbellIQ launches.`;
+      done.textContent = `You’re on the list. Look out for a confirmation email to ${address}, and check your junk folder if it doesn’t arrive.`;
       done.focus();
     } catch {
       refuse("That didn’t work. Check your connection and try again in a few minutes.", false);
