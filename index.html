@@ -47,17 +47,16 @@
 <h1>Know what to lift next</h1>
 <div class="hero-side">
 <p class="lede">Barbell<span class="iq">IQ</span> is a strength training tracker for iPhone and Apple Watch. Tick off your sets, and when you hit every rep it tells you how much to add.</p>
-<!-- PLACEHOLDER: this form isn't connected to a mailing list yet. See js/site.js -->
-<form id="launch" class="launch" novalidate>
+<form id="launch" class="launch" action="mailto:barbelliq@asteriskcollective.co.uk" method="post" enctype="text/plain" novalidate>
 <label for="launch-email">Get an email when it launches</label>
 <div class="launch-row">
 <input id="launch-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" aria-describedby="launch-error launch-note" required>
 <button class="button" type="submit">Tell me</button>
 </div>
 <p id="launch-error" class="launch-error" role="alert"></p>
-<p id="launch-note" class="small">Not switched on yet. Nothing you type is sent or saved</p>
-<p id="launch-done" class="small" role="status"></p>
+<p id="launch-note" class="small">We’ll send one email when BarbellIQ is on the UK App Store, then delete your address. <a href="privacy/#website">Privacy policy</a></p>
 </form>
+<p id="launch-done" class="launch-done" role="status" tabindex="-1"></p>
 </div>
 </div>
 
