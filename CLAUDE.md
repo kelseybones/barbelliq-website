@@ -8,9 +8,12 @@ Marketing site for BarbellIQ (the app is in `kelseybones/barbelliq`). Plain HTML
 
 ## Still placeholder
 
-- **Launch sign-up** (`#launch`) checks the address but sends and saves nothing, and says so. When it's connected, rewrite section 10 of the privacy policy in the same change: what's kept, why, for how long, and who handles it.
 - **`noindex`** in `index.html` keeps the site out of Google until it's ready.
 - **Pro** isn't on sale. Before it is, add its terms to `terms/` (price, renewal, cancelling, refunds) and check them against the UK subscription rules that start on 1 January 2027.
+
+## Launch list
+
+The form in the hero (`#launch`) sends the address to `join_launch_list` in BarbellIQ's own Supabase project (`itlvoyjsnalutvqrsybj`, London). The key in `js/site.js` is the public one: it can add an address and can't read the list. Never put a secret key here. The table and function are made by `supabase/migrations/` in the app's repo. We promise one email at the UK launch, then deletion within 30 days (privacy policy, section 10), so delete the list and take the form down after sending it.
 
 ## Privacy policy, terms and support
 
